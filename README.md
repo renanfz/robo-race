@@ -11,7 +11,7 @@ testes ainda não foram implementados.
 
 ## Configuração
 
-Na pasta `RoboRace`, crie o ambiente virtual se ele ainda não existir:
+Na raiz do repositório, crie o ambiente virtual se ele ainda não existir:
 
 ```powershell
 py -3.14 -m venv .venv
@@ -44,7 +44,7 @@ terminar sem erro e sem iniciar um jogo.
 ## Organização
 
 - `main.py`: ponto de entrada planejado.
-- `roborace/`: módulos planejados para configuração, corrida, desafios,
+- `src/`: pacote com os módulos planejados para configuração, corrida, desafios,
   benefícios, relatórios, simulação e interface.
 - `dados/perguntas.json`: arquivo inicial vazio para dados de perguntas.
 - `docs/`: registros da equipe e das decisões do projeto, a serem preenchidos
