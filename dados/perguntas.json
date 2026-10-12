@@ -1,1 +1,24 @@
-[]
+[
+  {
+    "id": 1,
+    "pergunta": "Qual palavra-chave do Python cria uma condição?",
+    "alternativas": {
+      "A": "if",
+      "B": "for",
+      "C": "def"
+    },
+    "resposta": "A",
+    "explicacao": "A palavra-chave if permite executar código quando uma condição é verdadeira."
+  },
+  {
+    "id": 2,
+    "pergunta": "Qual estrutura repete um bloco enquanto uma condição for verdadeira?",
+    "alternativas": {
+      "A": "return",
+      "B": "while",
+      "C": "import"
+    },
+    "resposta": "B",
+    "explicacao": "O laço while repete seu bloco enquanto a condição continuar verdadeira."
+  }
+]
