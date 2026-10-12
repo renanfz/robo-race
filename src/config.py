@@ -1,1 +1,25 @@
-"""Configurações do RoboRace, ainda não definidas."""
+ROBOS = ["Azul","Vermelho","Verde"]
+
+CHEGADA = 30
+
+POSICAO_INICIAL = 0
+
+MOVIMENTO_MINIMO = 1
+MOVIMENTO_MAXIMO = 3
+
+PROBABILIDADES_EVENTOS = {
+    "Normal": 50,
+    "Pane": 10,
+    "Turbo": 15,
+    "Super Turbo": 5,
+    "Óleo": 10,
+    "Buraco": 10,
+}
+
+ACRESCIMO_TURBO = 3
+ACRESCIMO_SUPER_TURBO = 6
+PENALIDADE_OLEO = 2
+RECUO_BURACO = 3
+
+CUSTO_TURBO = 2
+CUSTO_ESCUDO = 1
