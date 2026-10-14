@@ -1,1 +1,159 @@
-"""Estrutura planejada para a lógica da corrida."""
+import random
+from dataclasses import dataclass, field
+from typing import Optional
+
+from desafios import Baralho, Carteira, Desafio
+from perguntas import PERGUNTAS
+from regras import (ACRESCIMO_TURBO_COMPRADO, CUSTO_BENEFICIO, LINHA_DE_CHEGADA,
+                    OBSTACULOS, ROBOS, AcaoInvalida, aplicar_evento, sortear_evento,
+                    sortear_movimento)
+
+
+def gerar_semente():
+    return random.SystemRandom().randrange(1, 1_000_000)
+
+
+@dataclass
+class Robo:
+    nome: str
+    posicao: int = 0
+
+
+@dataclass
+class TurnoRobo:
+    nome: str
+    evento: str
+    movimento_basico: Optional[int]
+    evento_efetivo: str
+    antes: int
+    depois: int
+    bonus_turbo: int = 0
+    escudo: Optional[str] = None
+
+    @property
+    def variacao(self):
+        return self.depois - self.antes
+
+
+@dataclass
+class Relatorio:
+    rodada: int
+    desafio: str
+    creditos_ganhos: int
+    beneficio: Optional[str]
+    custo: int
+    robo_beneficiado: Optional[str]
+    saldo_inicial: int
+    saldo_final: int
+    turnos: list = field(default_factory=list)
+    resultado: Optional[str] = None
+    descricao_resultado: str = ""
+
+    @property
+    def saldo_confere(self):
+        return self.saldo_inicial + self.creditos_ganhos - self.custo == self.saldo_final
+
+
+class Partida:
+    def __init__(self, jogador, semente=None, perguntas=PERGUNTAS, rng=None):
+        if jogador not in ROBOS:
+            raise AcaoInvalida("Escolha um dos robôs disponíveis antes da largada.")
+        self.jogador = jogador
+        self.semente = semente if semente is not None else gerar_semente()
+        self._rng = rng or random.Random(self.semente)
+        self._baralho = Baralho(perguntas, random.Random(f"perguntas-{self.semente}"))
+        self.robos = [Robo(nome) for nome in ROBOS]
+        self.carteira = Carteira()
+        self.rodada = 0
+        self.relatorios = []
+        self.finalizada = False
+        self.resultado = None
+        self.descricao_resultado = ""
+        self._preparar_rodada()
+
+    def _preparar_rodada(self):
+        self.desafio = Desafio(self._baralho.proxima())
+        self._saldo_inicial = self.carteira.creditos
+        self._ganhos = 0
+        self._custo = 0
+
+    def _exigir_em_andamento(self):
+        if self.finalizada:
+            raise AcaoInvalida("A corrida já terminou. Inicie uma nova partida.")
+
+    def responder(self, alternativa):
+        self._exigir_em_andamento()
+        if self.desafio.respondido:
+            raise AcaoInvalida("O desafio desta rodada já foi respondido.")
+        if alternativa not in range(len(self.desafio.pergunta.alternativas)):
+            raise AcaoInvalida("Escolha uma das alternativas.")
+        self.desafio.resposta = alternativa
+        if self.desafio.acertou:
+            self.carteira.registrar_acerto()
+            self._ganhos += 1
+        return self.desafio.acertou
+
+    def comprar(self, beneficio):
+        self._exigir_em_andamento()
+        self._custo += self.carteira.comprar(beneficio)
+
+    def _mover(self, robo, beneficio):
+        antes = robo.posicao
+        evento = sortear_evento(self._rng)
+        movimento = None if evento == "Pane" else sortear_movimento(self._rng)
+        efetivo, escudo = evento, None
+        if beneficio == "Escudo":
+            if evento in OBSTACULOS:
+                efetivo, escudo = "Normal", f"bloqueou {evento}"
+                if movimento is None:
+                    movimento = sortear_movimento(self._rng)
+            else:
+                escudo = "consumido sem obstáculo"
+        depois = aplicar_evento(antes, efetivo, movimento)
+        bonus = ACRESCIMO_TURBO_COMPRADO if beneficio == "Turbo" else 0
+        robo.posicao = depois + bonus
+        return TurnoRobo(robo.nome, evento, movimento, efetivo, antes, robo.posicao, bonus, escudo)
+
+    def jogar_rodada(self):
+        self._exigir_em_andamento()
+        beneficio = self.carteira.consumir()
+        self.rodada += 1
+        turnos = [self._mover(robo, beneficio if robo.nome == self.jogador else None)
+                  for robo in self.robos]
+        chegaram = [r.nome for r in self.robos if r.posicao >= LINHA_DE_CHEGADA]
+        if chegaram:
+            self.finalizada = True
+            self._definir_resultado(chegaram)
+        relatorio = Relatorio(
+            rodada=self.rodada, desafio=self.desafio.resultado, creditos_ganhos=self._ganhos,
+            beneficio=beneficio, custo=CUSTO_BENEFICIO.get(beneficio, 0),
+            robo_beneficiado=self.jogador if beneficio else None,
+            saldo_inicial=self._saldo_inicial, saldo_final=self.carteira.creditos,
+            turnos=turnos, resultado=self.resultado, descricao_resultado=self.descricao_resultado)
+        self.relatorios.append(relatorio)
+        if not self.finalizada:
+            self._preparar_rodada()
+        return relatorio
+
+    def _definir_resultado(self, chegaram):
+        nomes = " e ".join(chegaram) if len(chegaram) < 3 else ", ".join(chegaram[:-1]) + " e " + chegaram[-1]
+        if self.jogador in chegaram:
+            if len(chegaram) > 1:
+                self.resultado = "Empate"
+                self.descricao_resultado = f"Empate entre {nomes}: chegaram na mesma rodada."
+            else:
+                self.resultado = "Vitória"
+                self.descricao_resultado = f"{self.jogador} foi o único a chegar."
+        else:
+            self.resultado = "Derrota"
+            if len(chegaram) > 1:
+                self.descricao_resultado = f"{nomes} empataram na chegada; seu robô não chegou."
+            else:
+                self.descricao_resultado = f"{nomes} chegou primeiro."
+
+    def lideres(self):
+        maior = max(r.posicao for r in self.robos)
+        return [r for r in self.robos if r.posicao == maior]
+
+    def posicao_de(self, nome):
+        return next(r.posicao for r in self.robos if r.nome == nome)
