@@ -1,5 +1,3 @@
-
-"""Banco de perguntas dos desafios (15 perguntas, três alternativas cada)."""
 from dataclasses import dataclass
 
 TEMAS = ("variáveis", "atribuição", "tipos", "operadores", "decisões",
