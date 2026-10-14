@@ -1,8 +1,3 @@
-"""Estrutura planejada para simulações da corrida."""
-"""Simulações automáticas: corridas sem perguntas e sem benefícios.
-
-Uso:  python simulacao.py [--semente 2026] [--saida docs/resultados_simulacoes.txt]
-"""
 import argparse
 import random
 from collections import Counter
