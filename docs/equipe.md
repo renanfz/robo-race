@@ -4,8 +4,6 @@ Projeto: RoboRace
 
 ## Integrantes e responsabilidades
 
-## Integrantes - Responsabilidades 
-
 Felipe | Regras da corrida: eventos, movimentos, chegada e empate (`config.py`, `corrida.py`). Simulações de 100 e 1.000 corridas e a análise (`simulacao.py`). Documentos de modelagem, algoritmo, pseudocódigo e fluxograma.
 
 kaina | Desafios e benefícios: banco de perguntas, créditos, compra de Turbo e Escudo (`perguntas.json`, `desafios.py`, `beneficios.py`). Relatórios por rodada e exportação em TXT e CSV (`relatorio.py`). Desafios 07 e 08.
