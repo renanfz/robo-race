@@ -2,7 +2,8 @@ import random
 from dataclasses import dataclass, field
 from typing import Optional
 
-from desafios import Baralho, Carteira, Desafio
+from beneficios import Carteira
+from desafios import Baralho, Desafio
 from perguntas import PERGUNTAS
 from regras import (ACRESCIMO_TURBO_COMPRADO, CUSTO_BENEFICIO, LINHA_DE_CHEGADA,
                     OBSTACULOS, ROBOS, AcaoInvalida, aplicar_evento, sortear_evento,
