@@ -1,5 +1,3 @@
-"""Estrutura planejada para os desafios de programação."""
-"""Desafios, créditos e benefícios do jogador (sem nada de corrida ou interface)."""
 from dataclasses import dataclass
 from typing import Optional
 
