@@ -76,3 +76,30 @@ def exportar_csv(partida, caminho):
                                    t.evento_efetivo,
                                    "" if t.movimento_basico is None else t.movimento_basico,
                                    t.antes, t.depois, t.variacao, beneficio])
+
+
+class EstatisticasGerais:
+    def __init__(self):
+        self.zerar()
+
+    def zerar(self):
+        self.partidas = 0
+        self.vitorias = 0
+        self.derrotas = 0
+        self.empates = 0
+        self.total_rodadas = 0
+
+    def registrar(self, resultado, rodadas):
+        """Chamar uma única vez por partida concluída."""
+        self.partidas += 1
+        self.total_rodadas += rodadas
+        if resultado == "Vitória":
+            self.vitorias += 1
+        elif resultado == "Empate":
+            self.empates += 1
+        else:
+            self.derrotas += 1
+
+    @property
+    def media_rodadas(self):
+        return self.total_rodadas / self.partidas if self.partidas else 0.0
