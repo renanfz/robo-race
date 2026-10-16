@@ -5,7 +5,7 @@ from typing import Optional
 from beneficios import Carteira
 from desafios import Baralho, Desafio
 from perguntas import PERGUNTAS
-from regras import (ACRESCIMO_TURBO_COMPRADO, CUSTO_BENEFICIO, LINHA_DE_CHEGADA,
+from config import (ACRESCIMO_TURBO_COMPRADO, CUSTO_BENEFICIO, LINHA_DE_CHEGADA,
                     OBSTACULOS, ROBOS, AcaoInvalida, aplicar_evento, sortear_evento,
                     sortear_movimento)
 
@@ -22,14 +22,15 @@ class Robo:
 
 @dataclass
 class TurnoRobo:
+    """O que aconteceu com um robô em uma rodada."""
     nome: str
-    evento: str
-    movimento_basico: Optional[int]
-    evento_efetivo: str
+    evento: str                      # evento sorteado
+    movimento_basico: Optional[int]  # None quando a pane impediu o sorteio
+    evento_efetivo: str              # evento aplicado (difere do sorteado se o Escudo agiu)
     antes: int
     depois: int
     bonus_turbo: int = 0
-    escudo: Optional[str] = None
+    escudo: Optional[str] = None     # texto sobre o Escudo, só para o robô beneficiado
 
     @property
     def variacao(self):
@@ -39,7 +40,7 @@ class TurnoRobo:
 @dataclass
 class Relatorio:
     rodada: int
-    desafio: str
+    desafio: str                     # Acerto, Erro ou Não respondido
     creditos_ganhos: int
     beneficio: Optional[str]
     custo: int
@@ -47,7 +48,7 @@ class Relatorio:
     saldo_inicial: int
     saldo_final: int
     turnos: list = field(default_factory=list)
-    resultado: Optional[str] = None
+    resultado: Optional[str] = None  # Vitória, Derrota ou Empate (só na última rodada)
     descricao_resultado: str = ""
 
     @property
@@ -61,6 +62,7 @@ class Partida:
             raise AcaoInvalida("Escolha um dos robôs disponíveis antes da largada.")
         self.jogador = jogador
         self.semente = semente if semente is not None else gerar_semente()
+        # Fluxos separados: as perguntas não mexem na sequência dos sorteios da corrida.
         self._rng = rng or random.Random(self.semente)
         self._baralho = Baralho(perguntas, random.Random(f"perguntas-{self.semente}"))
         self.robos = [Robo(nome) for nome in ROBOS]
@@ -72,6 +74,7 @@ class Partida:
         self.descricao_resultado = ""
         self._preparar_rodada()
 
+    # ----- preparação da rodada (desafio, saldo inicial) -----
     def _preparar_rodada(self):
         self.desafio = Desafio(self._baralho.proxima())
         self._saldo_inicial = self.carteira.creditos
@@ -83,6 +86,7 @@ class Partida:
             raise AcaoInvalida("A corrida já terminou. Inicie uma nova partida.")
 
     def responder(self, alternativa):
+        """Registra a resposta do jogador (uma por rodada). Devolve True se acertou."""
         self._exigir_em_andamento()
         if self.desafio.respondido:
             raise AcaoInvalida("O desafio desta rodada já foi respondido.")
@@ -98,6 +102,7 @@ class Partida:
         self._exigir_em_andamento()
         self._custo += self.carteira.comprar(beneficio)
 
+    # ----- rodada -----
     def _mover(self, robo, beneficio):
         antes = robo.posicao
         evento = sortear_evento(self._rng)
@@ -106,7 +111,7 @@ class Partida:
         if beneficio == "Escudo":
             if evento in OBSTACULOS:
                 efetivo, escudo = "Normal", f"bloqueou {evento}"
-                if movimento is None:
+                if movimento is None:  # a pane não tinha sorteado o movimento básico
                     movimento = sortear_movimento(self._rng)
             else:
                 escudo = "consumido sem obstáculo"
@@ -152,7 +157,9 @@ class Partida:
             else:
                 self.descricao_resultado = f"{nomes} chegou primeiro."
 
+    # ----- consultas para a interface -----
     def lideres(self):
+        """Robôs com a maior posição (vários em caso de igualdade)."""
         maior = max(r.posicao for r in self.robos)
         return [r for r in self.robos if r.posicao == maior]
 
