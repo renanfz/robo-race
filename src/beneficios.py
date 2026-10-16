@@ -1,4 +1,4 @@
-from regras import AcaoInvalida, CUSTO_BENEFICIO
+from config import AcaoInvalida, CUSTO_BENEFICIO
 
 
 class Carteira:
