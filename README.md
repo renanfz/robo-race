@@ -1,8 +1,7 @@
 # 👾 RoboRace
 
-Projeto acadêmico de simulação de corrida desenvolvido em Python. Nesta etapa,
-o repositório contém somente a estrutura inicial: as regras, a interface e os
-testes ainda não foram implementados.
+Projeto acadêmico de simulação de corrida desenvolvido em Python, com interface
+gráfica, regras de corrida, desafios e relatórios.
 
 ## Requisitos
 
@@ -38,16 +37,13 @@ Com o ambiente virtual ativo, execute:
 python main.py
 ```
 
-Por enquanto, `main.py` é apenas um ponto de entrada vazio: o comando deve
-terminar sem erro e sem iniciar um jogo.
+Esse comando abre a interface gráfica. Também é possível iniciar o pacote com
+`python -m src`.
 
 ## Organização
 
-- `main.py`: ponto de entrada planejado.
-- `src/`: pacote com os módulos planejados para configuração, corrida, desafios,
-  benefícios, relatórios, simulação e interface.
-- `dados/perguntas.json`: arquivo inicial vazio para dados de perguntas.
-- `docs/`: registros da equipe e das decisões do projeto, a serem preenchidos
-  pelos integrantes.
-- `testes/test_corrida.py`: espaço reservado para testes; ainda não há testes
-  implementados.
+- `main.py`: ponto de entrada da interface.
+- `src/`: pacote com configuração, corrida, desafios, benefícios, perguntas,
+  relatórios, simulação e interface.
+- `testes/test_corrida.py`: testes automatizados das regras e dos relatórios.
+- `docs/`: documentação e registros do projeto.

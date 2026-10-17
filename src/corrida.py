@@ -2,12 +2,12 @@ import random
 from dataclasses import dataclass, field
 from typing import Optional
 
-from beneficios import Carteira
-from desafios import Baralho, Desafio
-from perguntas import PERGUNTAS
-from config import (ACRESCIMO_TURBO_COMPRADO, CUSTO_BENEFICIO, LINHA_DE_CHEGADA,
-                    OBSTACULOS, ROBOS, AcaoInvalida, aplicar_evento, sortear_evento,
-                    sortear_movimento)
+from .beneficios import Carteira
+from .desafios import Baralho, Desafio
+from .perguntas import PERGUNTAS
+from .config import (ACRESCIMO_TURBO_COMPRADO, CUSTO_BENEFICIO, LINHA_DE_CHEGADA,
+                     OBSTACULOS, ROBOS, AcaoInvalida, aplicar_evento, sortear_evento,
+                     sortear_movimento)
 
 
 def gerar_semente():

@@ -9,14 +9,11 @@ from datetime import date
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, RAIZ)
 
-import exportacao  # noqa: E402
-import perguntas as banco  # noqa: E402
-import config  # noqa: E402
-import simulacao  # noqa: E402
-from corrida import Partida  # noqa: E402
-from desafios import Baralho  # noqa: E402
-from estatisticas import EstatisticasGerais  # noqa: E402
-from config import AcaoInvalida, ROBOS  # noqa: E402
+from src import config, perguntas as banco, relatorio as exportacao, simulacao  # noqa: E402
+from src.config import AcaoInvalida, ROBOS  # noqa: E402
+from src.corrida import Partida  # noqa: E402
+from src.desafios import Baralho  # noqa: E402
+from src.relatorio import EstatisticasGerais  # noqa: E402
 
 TESTES = []
 

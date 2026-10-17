@@ -2,11 +2,11 @@ import tkinter as tk
 import tkinter.font as tkfont
 from tkinter import filedialog, messagebox, ttk
 
-import exportacao
-from corrida import Partida
-from estatisticas import EstatisticasGerais
-from config import (ACRESCIMO_TURBO_COMPRADO, CUSTO_BENEFICIO, LINHA_DE_CHEGADA, ROBOS,
-                    AcaoInvalida)
+from . import relatorio as exportacao
+from .corrida import Partida
+from .relatorio import EstatisticasGerais
+from .config import (ACRESCIMO_TURBO_COMPRADO, CUSTO_BENEFICIO, LINHA_DE_CHEGADA, ROBOS,
+                     AcaoInvalida)
 
 # Desafio 05: tamanhos de texto selecionáveis.
 TAMANHOS_DE_TEXTO = {"Pequeno": 10, "Médio": 12, "Grande": 14, "Muito grande": 17}
