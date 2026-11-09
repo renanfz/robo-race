@@ -1,4 +1,5 @@
-from .config import AcaoInvalida, CUSTO_BENEFICIO
+"""Créditos do jogador e os benefícios comprados com eles (Turbo e Escudo)."""
+from config import AcaoInvalida, CUSTO_BENEFICIO, creditos
 
 
 class Carteira:
@@ -25,8 +26,9 @@ class Carteira:
                                "Só é permitido um por rodada.")
         custo = CUSTO_BENEFICIO[beneficio]
         if self.creditos < custo:
-            raise AcaoInvalida(f"Saldo insuficiente: {beneficio} custa {custo} e você tem "
-                               f"{self.creditos} (faltam {custo - self.creditos}).")
+            falta = custo - self.creditos
+            raise AcaoInvalida(f"Saldo insuficiente: {beneficio} custa {creditos(custo)} e você tem "
+                               f"{creditos(self.creditos)} ({'falta' if falta == 1 else 'faltam'} {falta}).")
         self.creditos -= custo
         self.equipado = beneficio
         return custo
