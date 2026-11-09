@@ -2,12 +2,12 @@ import random
 from dataclasses import dataclass, field
 from typing import Optional
 
-from .beneficios import Carteira
-from .desafios import Baralho, Desafio
-from .perguntas import PERGUNTAS
-from .config import (ACRESCIMO_TURBO_COMPRADO, CUSTO_BENEFICIO, LINHA_DE_CHEGADA,
-                     OBSTACULOS, ROBOS, AcaoInvalida, aplicar_evento, sortear_evento,
-                     sortear_movimento)
+from beneficios import Carteira
+from desafios import Baralho, Desafio
+from perguntas import PERGUNTAS
+from config import (ACRESCIMO_TURBO_COMPRADO, CUSTO_BENEFICIO, LINHA_DE_CHEGADA,
+                    OBSTACULOS, ROBOS, AcaoInvalida, aplicar_evento, sortear_evento,
+                    sortear_movimento)
 
 
 def gerar_semente():
@@ -57,10 +57,15 @@ class Relatorio:
 
 
 class Partida:
-    def __init__(self, jogador, semente=None, perguntas=PERGUNTAS, rng=None):
+    def __init__(self, jogador, semente=None, perguntas=PERGUNTAS, rng=None, apelido=None):
         if jogador not in ROBOS:
             raise AcaoInvalida("Escolha um dos robôs disponíveis antes da largada.")
         self.jogador = jogador
+        # Nome de exibição do robô do jogador (opcional). Não pode se passar por outro robô.
+        self.apelido = (apelido or "").strip() or None
+        if self.apelido and self.apelido.casefold() in {n.casefold() for n in ROBOS if n != jogador}:
+            raise AcaoInvalida("Esse nome já pertence a outro robô. Escolha outro nome.")
+        self.temas_errados = []
         self.semente = semente if semente is not None else gerar_semente()
         # Fluxos separados: as perguntas não mexem na sequência dos sorteios da corrida.
         self._rng = rng or random.Random(self.semente)
@@ -96,6 +101,8 @@ class Partida:
         if self.desafio.acertou:
             self.carteira.registrar_acerto()
             self._ganhos += 1
+        else:
+            self.temas_errados.append(self.desafio.pergunta.tema)
         return self.desafio.acertou
 
     def comprar(self, beneficio):
@@ -141,15 +148,20 @@ class Partida:
             self._preparar_rodada()
         return relatorio
 
+    def nome_de(self, nome):
+        """Nome para mostrar: o apelido, se o jogador deu um ao seu robô."""
+        return self.apelido if (nome == self.jogador and self.apelido) else nome
+
     def _definir_resultado(self, chegaram):
-        nomes = " e ".join(chegaram) if len(chegaram) < 3 else ", ".join(chegaram[:-1]) + " e " + chegaram[-1]
+        exibidos = [self.nome_de(n) for n in chegaram]
+        nomes = " e ".join(exibidos) if len(exibidos) < 3 else ", ".join(exibidos[:-1]) + " e " + exibidos[-1]
         if self.jogador in chegaram:
             if len(chegaram) > 1:
                 self.resultado = "Empate"
                 self.descricao_resultado = f"Empate entre {nomes}: chegaram na mesma rodada."
             else:
                 self.resultado = "Vitória"
-                self.descricao_resultado = f"{self.jogador} foi o único a chegar."
+                self.descricao_resultado = f"{self.nome_de(self.jogador)} foi o único a chegar."
         else:
             self.resultado = "Derrota"
             if len(chegaram) > 1:
