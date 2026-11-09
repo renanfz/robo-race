@@ -30,6 +30,15 @@ CUSTO_BENEFICIO = {"Turbo": 2, "Escudo": 1}
 ACRESCIMO_TURBO_COMPRADO = 3
 
 
+def plural(n, singular, plural_):
+    """«1 crédito», «2 créditos», «0 créditos»."""
+    return f"{n} {singular if n == 1 else plural_}"
+
+
+def creditos(n):
+    return plural(n, "crédito", "créditos")
+
+
 def sortear_evento(rng):
     sorteio = rng.random() * 100
     acumulado = 0
