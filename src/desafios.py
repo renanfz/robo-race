@@ -1,13 +1,9 @@
+"""Perguntas e desafios da rodada (sem nada de corrida, créditos ou interface)."""
 from dataclasses import dataclass
 from typing import Optional
 
 
 class Baralho:
-    """Entrega as perguntas sem repetir até o banco acabar.
-
-    Estratégia ao esgotar o banco: as perguntas são embaralhadas de novo, cuidando
-    para que a primeira do novo ciclo não seja igual à última do ciclo anterior.
-    """
 
     def __init__(self, perguntas, rng):
         self._perguntas = tuple(perguntas)
