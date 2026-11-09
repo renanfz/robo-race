@@ -1,24 +1,4 @@
-import sys
-import tkinter as tk
-
-from .interface import RoboRaceApp
-
-
-def ativar_dpi_no_windows():
-    if sys.platform == "win32":
-        try:
-            import ctypes
-            ctypes.windll.shcore.SetProcessDpiAwareness(1)
-        except (AttributeError, OSError):
-            pass
-
-
-def main():
-    ativar_dpi_no_windows()
-    raiz = tk.Tk()
-    RoboRaceApp(raiz, persistir=True)  # guarda estatísticas e tamanho do texto em ~/.roborace
-    raiz.mainloop()
-
+from src.main import main
 
 if __name__ == "__main__":
     main()
