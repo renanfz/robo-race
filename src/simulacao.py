@@ -2,7 +2,7 @@ import argparse
 import random
 from collections import Counter
 
-from .config import LINHA_DE_CHEGADA, ROBOS, jogada_basica
+from config import LINHA_DE_CHEGADA, ROBOS, jogada_basica
 
 SEMENTE_PADRAO = 2026
 
