@@ -31,18 +31,17 @@ diretamente pelo interpretador do ambiente, sem alterar a política:
 
 ## Execução
 
-Com o ambiente virtual ativo, execute:
+Na raiz do repositório, com o ambiente virtual ativo, execute:
 
 ```powershell
-python main.py
+python -m src.main
 ```
 
-Esse comando abre a interface gráfica. Também é possível iniciar o pacote com
-`python -m src`.
+Esse comando abre a interface gráfica.
 
 ## Organização
 
-- `main.py`: ponto de entrada da interface.
+- `src/main.py`: ponto de entrada da interface.
 - `src/`: pacote com configuração, corrida, desafios, benefícios, perguntas,
   relatórios, simulação e interface.
 - `testes/test_corrida.py`: testes automatizados das regras e dos relatórios.

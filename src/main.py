@@ -1,8 +1,13 @@
-"""RoboRace — execute com:  python main.py"""
+"""RoboRace — execute com: python -m src.main ou diretamente este arquivo."""
 import sys
 import tkinter as tk
+from pathlib import Path
 
-from .interface import RoboRaceApp
+if __package__:
+    from .interface import RoboRaceApp
+else:
+    sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+    from src.interface import RoboRaceApp
 
 
 def ativar_dpi_no_windows():
