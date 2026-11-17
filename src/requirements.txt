@@ -1,0 +1,4 @@
+# Só o pygame-ce, e só para o áudio (sem ele o jogo roda mudo). O import continua sendo "pygame".
+# Se já houver o pygame comum instalado, desinstale antes: pip uninstall pygame
+pygame-ce
+# Requer Python 3.10+ com Tkinter (já vem na instalação oficial do Python no Windows e no macOS; no Linux: pacote python3-tk).
