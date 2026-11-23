@@ -169,8 +169,8 @@ Os arquivos de áudio ficam na pasta `sons/`, e o controle de reprodução é re
 | Clique  | `click.mp3`              | Ao utilizar a interação correspondente de avanço de rodada. |
 | Compra  | `cash.mp3`               | Após uma compra concluída na loja de benefícios.            |
 | Escudo  | `Rinnetensei_audio.mp3`  | Quando o Escudo é utilizado conforme sua mecânica.          |
-| Nitro   | Efeito de Nitro          | Associado à compra e à utilização do benefício.             |
-| Foguete | Efeito de Foguete        | Associado à compra e à utilização do benefício.             |
+| Nitro   | `Nitro_sound.mp3`        | Associado à compra e à utilização do benefício.             |
+| Foguete | `Rocket_sound.mp3`       | Associado à compra e à utilização do benefício.             |
 | Música  | `musica_corrida.mp3`     | Reproduzida durante a corrida.                              |
 
 Os efeitos foram implementados para acompanhar as ações correspondentes, evitando reproduções indevidas em situações não relacionadas.
