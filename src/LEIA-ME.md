@@ -111,9 +111,9 @@ O SpeedPulse possui um sistema de recompensas baseado na colocação final.
 
 | Colocação | Recompensa |
 | --------- | ---------- |
-| 1º lugar  | 30 moedas  |
-| 2º lugar  | 20 moedas  |
-| 3º lugar  | 10 moedas  |
+| 1º lugar  | 40 moedas  |
+| 2º lugar  | 25 moedas  |
+| 3º lugar  | 15 moedas  |
 
 As moedas permanentes são separadas dos créditos utilizados na loja de benefícios.
 
