@@ -270,9 +270,3 @@ O projeto foi desenvolvido por estudantes do curso de **Análise e Desenvolvimen
 O desenvolvimento começou com o RoboRace, uma corrida básica com três robôs, eventos aleatórios e desafios de programação.
 
 Ao longo do projeto, foram implementadas melhorias de interface, personalização, áudio, vídeo, novos benefícios, estatísticas e recursos de apresentação, resultando na versão atual chamada **SpeedPulse**.
-
-## Licença
-
-Este repositório não possui uma licença de software explicitamente definida.
-
-O código e os recursos visuais e sonoros devem ser utilizados respeitando os direitos de seus respectivos autores e as condições de distribuição aplicáveis.
